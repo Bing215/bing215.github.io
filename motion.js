@@ -51,3 +51,22 @@ for (const cover of document.querySelectorAll('.project-thumb')) {
     cover.style.setProperty('--y', event.clientY - rect.top + 'px');
   });
 }
+
+// Reveal once on entry. Content stays visible if scripting is unavailable.
+if ('IntersectionObserver' in window && Element.prototype.animate) {
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      if (!reduceMotion.matches) {
+        entry.target.animate(
+          [{opacity: .45, transform: 'translateY(18px)'}, {opacity: 1, transform: 'none'}],
+          {duration: 580, easing: 'cubic-bezier(.2,.75,.25,1)', fill:'backwards',
+           delay: entry.target.previousElementSibling && innerWidth > 900 ? 100 : 0}
+        );
+      }
+    }
+  }, {threshold: .12});
+  document.querySelectorAll('.paper, .practice-grid article').forEach(item => observer.observe(item));
+}

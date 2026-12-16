@@ -86,11 +86,24 @@
 .about-copy .education p{font-size:15px;line-height:1.55;margin:12px 0 0}
 .research,.contact{max-width:1500px;margin:auto;padding:0 7% 90px}
 .research h2,.contact h2{font:400 clamp(34px,4.5vw,64px)/1.12 Georgia,serif;margin:0 0 40px}
-.paper{display:grid;grid-template-columns:30% 1fr;gap:7%;padding:34px 0;border-top:1px solid #d3d5cc}
-.paper h3{font:400 clamp(24px,2.2vw,34px)/1.25 Georgia,serif;margin:0;text-wrap:pretty}
-.paper p{color:#485347;max-width:68ch;margin:16px 0}
-.paper .authors,.paper .paper-status{font-size:14px;color:#55624f;line-height:1.6;margin-top:10px}
-.paper .paper-status{margin-bottom:0}
+
+.papers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.paper{padding:clamp(24px,3vw,48px);background:#eff1e9;border-top:2px solid #899479;display:flex;flex-direction:column}
+.paper:nth-child(2){background:#f4efe8;border-color:#ac9078}
+.paper>div:first-child{padding-bottom:20px;border-bottom:1px solid #30362f2b}
+.paper>div:last-child{display:flex;flex:1;flex-direction:column}
+.paper .small{font-weight:600;letter-spacing:1.5px;line-height:1.5;display:block}
+.paper h3{font:400 clamp(25px,2.1vw,34px)/1.17 Georgia,serif;margin:24px 0 0;text-wrap:pretty}
+.paper p{color:#404a40;font-size:16px;line-height:1.65;margin:0 0 30px}
+.paper .authors,.paper .paper-status{font-size:14px;color:#525c4f;line-height:1.55;margin:16px 0 20px}
+.paper .paper-status{margin:6px 0 0}
+.paper .shortcuts{margin-top:auto;gap:12px 24px}
+.paper .quiet-link{padding:8px 0 4px}
+@media(max-width:900px){.papers{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){
+ .paper .quiet-link{transition:translate .25s}
+ .paper .quiet-link:hover{translate:0 -3px}
+}
 .paper h3 a:hover,.contact>a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .contact>a{font:italic clamp(19px,3vw,38px)/1.4 Georgia,serif;color:#52644b}
 .contact h2{margin-bottom:18px}
@@ -102,7 +115,7 @@
  .portfolio header .wordmark span{margin-top:4px}
 }
 @media(max-width:700px){
- .paper{grid-template-columns:1fr;gap:18px;padding:28px 0}
+ .paper{padding:22px}
  .contact,.research{padding-bottom:60px}
  .portfolio .landscape h1{font-size:clamp(29px,8.6vw,38px)}
  .portfolio .landscape-title{right:5%}
